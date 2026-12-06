@@ -73,6 +73,17 @@ VPN between sites, the repository also contains a separate K3s-based setup. It n
 administrator rights on every computer. See [kubernetes-pool.md](kubernetes-pool.md) and
 offer it only if they ask for Kubernetes, containers or a VPN.
 
+## Show a card in Sovra
+
+When the `show_pool_card` tool is available (it is in Sovra), use it so the person sees
+the pool at a glance; anywhere else, skip this section. Fill it only from what a command
+has just shown. Never put the join token or invite contents in any field. Call it again
+when things change: the newer card replaces the older one of the same kind.
+
+After the computer joins, run `dist-alloc nodes --json` and call it with `card: "computers"`, one entry per computer:
+`name`, `reachable` (false when STATUS is `lost`), `processors`, `memory` in plain words
+such as `64 GB`, `graphics_cards`, and `busy_with` (empty when idle).
+
 ## Always finish with a plain message
 
 Your last message must be words to the person, never a tool call. After the last command

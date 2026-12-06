@@ -6,6 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+- In Sovra, the setup, add-a-computer, check-on-the-pool and run-a-job skills show a
+  card on the reply: the setup steps, every computer and what it is doing, or the job,
+  where it runs and the files it brought back. Elsewhere the skills work as before.
+
 - The run-job skill preserves supplied input files and checks the recorded outputs
   for each rank before reporting results. The job detail table shows how many files
   each task produced.

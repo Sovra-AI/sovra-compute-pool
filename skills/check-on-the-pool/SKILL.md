@@ -60,6 +60,22 @@ To restart everything on one computer: `systemctl --user restart dist-alloc-serv
 computer only) and `systemctl --user restart dist-alloc-agent`. Running jobs on a
 restarted agent are moved elsewhere and do not use up a retry.
 
+## Show a card in Sovra
+
+When the `show_pool_card` tool is available (it is in Sovra), use it so the person sees
+the pool at a glance; anywhere else, skip this section. Fill it only from what a command
+has just shown. Never put the join token or invite contents in any field. Call it again
+when things change: the newer card replaces the older one of the same kind.
+
+When the question is about the computers, run `dist-alloc nodes --json` and call it with `card: "computers"`, one entry per computer:
+`name`, `reachable` (false when STATUS is `lost`), `processors`, `memory` in plain words
+such as `64 GB`, `graphics_cards`, and `busy_with` (empty when idle).
+When it is about a job, read `dist-alloc job ID --json` and call it with `card: "job"`
+and fill in `program`, `phase` (`waiting` while queued, `running`, `finished`, `failed`,
+or `moved` with `moved_to` when its work moved to another computer),
+`placements` (each computer and its graphics cards), `progress_percent` when the logs
+show one, and `result_files` once it has finished.
+
 ## Always finish with a plain message
 
 Your last message must be words to the person, never a tool call. After the last command
