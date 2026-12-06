@@ -98,6 +98,17 @@ To take the pool down later: `~/.local/bin/dist-alloc service uninstall agent` a
 `~/.local/bin/dist-alloc service uninstall server`. Its saved state stays in
 `~/.local/share/dist-alloc/` so it can be started again with the same devices.
 
+## Show a card in Sovra
+
+When the `show_pool_card` tool is available (it is in Sovra), use it so the person sees
+the pool at a glance; anywhere else, skip this section. Fill it only from what a command
+has just shown. Never put the join token or invite contents in any field. Call it again
+when things change: the newer card replaces the older one of the same kind.
+
+Call it with `card: "setup"` and `install`, `start` and `join_this_computer`, each
+`waiting`, `working` or `done`: once before step 2, then again as steps 2 and 3 start
+and finish.
+
 ## Always finish with a plain message
 
 Your last message must be words to the person, never a tool call. After the last command

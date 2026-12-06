@@ -94,6 +94,19 @@ distinct destination paths, and report the paths after the downloads succeed.
 If it failed, read `dist-alloc logs ID` and the NOTE column of `dist-alloc job ID`, explain
 the cause in plain words, and offer a fix. To stop a job: `dist-alloc cancel ID`.
 
+## Show a card in Sovra
+
+When the `show_pool_card` tool is available (it is in Sovra), use it so the person sees
+the pool at a glance; anywhere else, skip this section. Fill it only from what a command
+has just shown. Never put the join token or invite contents in any field. Call it again
+when things change: the newer card replaces the older one of the same kind.
+
+After starting the job, and again when it finishes or fails, call it with `card: "job"`
+and fill in `program`, `phase` (`waiting` while queued, `running`, `finished`, `failed`,
+or `moved` with `moved_to` when its work moved to another computer),
+`placements` (each computer and its graphics cards), `progress_percent` when the logs
+show one, and `result_files` once it has finished.
+
 ## Always finish with a plain message
 
 Your last message must be words to the person, never a tool call. After the last command
