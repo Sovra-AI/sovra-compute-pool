@@ -94,6 +94,44 @@ distinct destination paths, and report the paths after the downloads succeed.
 If it failed, read `dist-alloc logs ID` and the NOTE column of `dist-alloc job ID`, explain
 the cause in plain words, and offer a fix. To stop a job: `dist-alloc cancel ID`.
 
+## Train on what the person marked in Sovra
+
+When they ask to train on "what I marked", "my knowledge" or "the knowledge set", use
+**only** the folder Sovra writes when they press **Make ready for a computer pool** on
+its Training page (under **Use what I marked**). It holds just the folders, saved work
+and About you details they switched to **OK to train on**. Never add other files,
+folders or chats to such a job, and never show the text in chat.
+
+1. Find the folder `training/knowledge-set` inside Sovra's data folder on this computer:
+
+   | Computer | Folder |
+   | --- | --- |
+   | Linux | `${XDG_DATA_HOME:-~/.local/share}/sovraharness/training/knowledge-set` |
+   | macOS | `~/Library/Application Support/com.Sovra.SovraHarness/training/knowledge-set` |
+   | Windows | `%LOCALAPPDATA%\Sovra\SovraHarness\data\training\knowledge-set` |
+
+   The Training page also shows the full path. If the folder is missing, ask them to
+   press **Make ready for a computer pool** first.
+2. Check that `manifest.json` says `"format": "sovra-training-set/1"`. Use only the
+   `part-NNNN.txt` files it lists (plain UTF-8 text, each at most 960 KB). The manifest
+   gives each part's BLAKE3 hash, the same name the pool gives that file, and which
+   marked places the text came from, which you may name to the person.
+3. Make it a dataset and give it to the job:
+
+   ```sh
+   dist-alloc dataset create sovra-knowledge ~/.local/share/sovraharness/training/knowledge-set/part-*.txt
+   dist-alloc submit --name train-knowledge --dataset sovra-knowledge -i train.py -- \
+     sh -c 'python3 "$DA_INPUTS_DIR/train.py" --data "$DA_INPUTS_DIR/sovra-knowledge" --out "$DA_OUTPUT_DIR"'
+   ```
+
+   With several replicas, add `--partition` so each copy gets its own parts. Make the
+   dataset again after the person makes the folder again; unchanged parts are not sent
+   twice.
+
+On the Kubernetes (K3s) pool instead, each part fits one ConfigMap
+(`kubectl create configmap sovra-knowledge-0001 --from-file=part-0001.txt`, one per
+part) mounted into the Job; for many parts, copy the folder onto a volume the Job mounts.
+
 ## Show a card in Sovra
 
 When the `show_pool_card` tool is available (it is in Sovra), use it so the person sees
