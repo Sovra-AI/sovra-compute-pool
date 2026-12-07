@@ -6,6 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+- The run-a-job skill can train on what the person marked "OK to train on" in Sovra. It
+  uses only the `knowledge-set` folder Sovra's **Make ready for a computer pool** button
+  writes, checks its `manifest.json`, makes the numbered parts a dataset (with
+  `--partition` for several copies), and on the Kubernetes pool puts one part in each
+  ConfigMap.
+
 - In Sovra, the setup, add-a-computer, check-on-the-pool and run-a-job skills show a
   card on the reply: the setup steps, every computer and what it is doing, or the job,
   where it runs and the files it brought back. Elsewhere the skills work as before.
