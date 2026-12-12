@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+- Update serde and serde_json to fixed versions, clearing the current yanked-crate and security advisory failures.
+
 - The run-a-job skill can train on what the person marked "OK to train on" in Sovra. It
   uses only the `knowledge-set` folder Sovra's **Make ready for a computer pool** button
   writes, checks its `manifest.json`, makes the numbered parts a dataset (with
