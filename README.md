@@ -1,38 +1,71 @@
-# Sovra Compute Pool
+<div align="center">
 
-[![CI](https://github.com/Sovra-AI/sovra-compute-pool/actions/workflows/ci.yml/badge.svg)](https://github.com/Sovra-AI/sovra-compute-pool/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<a href="https://github.com/Sovra-AI/SovraHarness"><img src="https://raw.githubusercontent.com/Sovra-AI/SovraHarness/main/crates/sovra-ui/assets/branding/sovra-logo.svg" alt="Sovra logo" width="72"></a>
 
-**Pool the computers you already have — their processors, memory and graphics cards — and
-run big jobs, such as training AI models, across all of them at once.**
+<h1>Sovra Compute Pool</h1>
+
+<p><strong>Pool the computers you already have, with their processors, memory and graphics cards,<br>and run big jobs such as AI training across all of them at once.</strong></p>
+
+<p>
+  <a href="https://github.com/Sovra-AI/SovraHarness"><img alt="Official Sovra plugin" src="https://img.shields.io/badge/Sovra-official%20plugin-7c3aed"></a>
+  <a href="https://github.com/Sovra-AI/sovra-compute-pool/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sovra-AI/sovra-compute-pool/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Sovra-AI/sovra-compute-pool/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Sovra-AI/sovra-compute-pool?color=7c3aed"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p>
+  <a href="#use-it-from-sovra">Use it from Sovra</a> ·
+  <a href="#use-it-from-a-terminal">Use it from a terminal</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<img src=".github/readme/card.png" alt="The Computer pool plugin's card in Sovra: what it does, and an Install button" width="860">
+
+</div>
 
 Most homes and offices have several computers that sit idle most of the day: a desktop
 with a good graphics card, an old laptop, a workstation under a desk. Sovra Compute Pool
-joins them into one pool. You hand the pool a job ("train this model on two graphics
-cards"), and it finds computers with room, copies the files they need, runs the job, and
-brings the results back. When a computer switches off, its work moves to another one.
+joins them into one pool. You hand the pool a job, and it finds computers with room, copies
+the files they need, runs the job, and brings the results back. When a computer switches
+off, its work moves to another one.
 
-It is one small program, `dist-alloc`, that each computer runs. Everything stays on your
-own network: computers talk to each other over encrypted connections that only members of
-your pool can open, and no cloud service is involved.
+It is one small program, `dist-alloc`, that each computer runs. Computers talk to each
+other over encrypted connections that only members of your pool can open, and no cloud
+service is involved.
 
-## Use it from Sovra (recommended)
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>One program</b><br>The same <code>dist-alloc</code> binary is the main computer, the helper on every other computer, and the command line.</td>
+    <td width="33%" valign="top"><b>Graphics cards included</b><br>A job asks for processors, memory and NVIDIA cards; the pool places it where they are free.</td>
+    <td width="33%" valign="top"><b>Yours only</b><br>Every connection is encrypted and pinned to your pool's own certificate. Nothing goes through a cloud.</td>
+  </tr>
+</table>
+
+## Use it from Sovra
 
 This repository is an official [Sovra](https://github.com/Sovra-AI/SovraHarness) plugin.
-Open **Plugins** in Sovra and install it from the official plugins with one click (or
-paste `Sovra-AI/sovra-compute-pool` into **Add from GitHub**). Then just ask, in your own words:
 
-| Ask Sovra… | What happens |
-| --- | --- |
-| "Turn this computer into the main computer of a pool so my other computers can help with big jobs" | **Start a computer pool**: installs `dist-alloc`, starts the pool in the background, adds this computer |
-| "Add my gaming PC to my computer pool so its graphics card can help" | **Add a computer to my pool**: makes an invite file here, joins the other computer with it |
-| "Run my train.py on two of the pool's graphics cards and bring back the trained model" | **Run a job on my computer pool**: sends the files, runs the job, fetches the results |
-| "How is my computer pool doing, and is my training job finished yet?" | **Check on my computer pool**: computers, jobs, logs and fixes for common problems |
-| "Help me take the pool down and keep my job results" | **Take down a computer pool** walks through each affected computer, its services, saved data and settings. [Cleanup guide](skills/uninstall-plugin/SKILL.md) |
+1. In Sovra, open **Plugins → Made by Sovra** and choose **Install** on **Computer pool**
+   (or paste `Sovra-AI/sovra-compute-pool` into **Add from GitHub**).
+2. Press **Set up the pool**, then ask for what you want in your own words.
+
+<p align="center">
+  <img src=".github/readme/flow.png" alt="The Computer pool card after installing: Set up the pool, Add another computer, Run a job and Check on the pool" width="860">
+</p>
+
+<table>
+  <tr><th align="left">Skill</th><th align="left">Say something like</th></tr>
+  <tr><td><a href="skills/set-up-a-computer-pool/SKILL.md"><b>Start a computer pool</b></a></td><td>“Turn this computer into the main computer of a pool so my other computers can help with big jobs”</td></tr>
+  <tr><td><a href="skills/add-a-computer-to-the-pool/SKILL.md"><b>Add a computer to my pool</b></a></td><td>“Add my gaming PC to my computer pool so its graphics card can help”</td></tr>
+  <tr><td><a href="skills/run-a-job-on-the-pool/SKILL.md"><b>Run a job on my computer pool</b></a></td><td>“Run my train.py on two of the pool's graphics cards and bring back the trained model”</td></tr>
+  <tr><td><a href="skills/check-on-the-pool/SKILL.md"><b>Check on my computer pool</b></a></td><td>“How is my computer pool doing, and is my training job finished yet?”</td></tr>
+  <tr><td><a href="skills/uninstall-plugin/SKILL.md"><b>Take down a computer pool</b></a></td><td>“Help me stop the pool on my computers and keep the results of my jobs”</td></tr>
+</table>
 
 Sovra runs each command through its terminal tool, so you see and approve every command
-before it runs. The skills live in [`skills/`](skills); nothing in this repository runs
-by itself when the plugin is installed.
+before it runs. Nothing in this repository runs by itself when the plugin is installed.
 
 The same skills work in Claude Code:
 
@@ -43,14 +76,14 @@ The same skills work in Claude Code:
 
 ## Requirements
 
-* Linux (x86_64 or arm64) with systemd on every computer in the pool.
-* For graphics cards: NVIDIA cards with their driver installed (`nvidia-smi` works).
-* The computers can reach each other on TCP ports 7443 (main computer) and 7444 (every
+- Linux (x86_64 or arm64) with systemd on every computer in the pool.
+- For graphics cards: NVIDIA cards with their driver installed (`nvidia-smi` works).
+- The computers can reach each other on TCP ports 7443 (main computer) and 7444 (every
   computer).
-* Whatever your jobs need (Python, PyTorch, …) installed on the computers that run them:
+- Whatever your jobs need (Python, PyTorch, …) installed on the computers that run them:
   jobs run as ordinary programs, not containers.
 
-## Install by hand
+## Use it from a terminal
 
 Download the archive for your computer from the
 [latest release](https://github.com/Sovra-AI/sovra-compute-pool/releases/latest), check it,
@@ -87,7 +120,8 @@ The services are systemd user services that start again after a reboot. Run
 `loginctl enable-linger $USER` if they should keep running while you are logged out.
 `dist-alloc service uninstall agent|server` removes them.
 
-## Commands
+<details>
+<summary><b>Every command</b></summary>
 
 One binary for every role:
 
@@ -106,6 +140,8 @@ go to stderr (`journalctl --user -u dist-alloc-agent`); set `RUST_LOG=debug` for
 
 Open TCP 7443 on the main computer (control) and 7444 on each device (peer data transfer).
 
+</details>
+
 ## How it works
 
 ```text
@@ -122,6 +158,16 @@ Open TCP 7443 on the main computer (control) and 7444 on each device (peer data 
 │ cache·tasks│        │ cache·tasks│        │ cache·tasks│   peer to peer
 └────────────┘        └────────────┘        └────────────┘
 ```
+
+Each computer registers what it has and checks in every two seconds. A job is placed on
+computers that fit, preferring the ones that already hold its files; a computer that goes
+silent for 15 seconds has its work moved elsewhere.
+
+> [!IMPORTANT]
+> The join token lets its holder run commands on every computer in the pool. Treat it like an SSH key.
+
+<details>
+<summary><b>Joining, scheduling, execution, data, failure and security in detail</b></summary>
 
 * **Joining.** The agent detects CPUs, RAM and NVIDIA GPUs (`nvidia-smi`), registers, and
   heartbeats live load, GPU utilisation, free disk and its blob inventory. Nodes only make
@@ -155,7 +201,10 @@ Open TCP 7443 on the main computer (control) and 7444 on each device (peer data 
   an interactive terminal), never passed to jobs, and an agent service keeps it in an
   owner-only `~/.config/dist-alloc/agent.env`, not on its command line.
 
-## Relation to the original proposal
+</details>
+
+<details>
+<summary><b>Relation to the original proposal</b></summary>
 
 [The original proposal](docs/original-proposal.md) was K3s + Cilium/WireGuard + KubeRay + PostgreSQL + Iroh,
 with a custom cache agent. This project keeps its ideas — content-addressed shards, P2P
@@ -170,6 +219,8 @@ out of the data path — and implements them directly instead of operating five 
 | PostgreSQL metadata + cache inventory | control-plane state + heartbeat inventory |
 | cache-gc DaemonSet | LRU eviction inside the agent, pins known first-hand |
 
+</details>
+
 ## Limits
 
 * Linux only; GPU detection is NVIDIA only.
@@ -181,7 +232,8 @@ out of the data path — and implements them directly instead of operating five 
   fetched; a mid-run checkpoint is lost if that node dies.
 * Blob transfers restart from zero if interrupted.
 
-## Alternative: a Kubernetes pool (`deploy/`)
+<details>
+<summary><b>Alternative: a Kubernetes pool (<code>deploy/</code>)</b></summary>
 
 For people who want containers, a web dashboard and a private VPN between sites, `deploy/`
 holds a separate setup that turns the computers into a K3s cluster instead. It needs
@@ -263,6 +315,8 @@ Things to know:
   The trade-off: an image that sets `NVIDIA_VISIBLE_DEVICES=all` itself can see GPUs it did
   not request.
 * Undo: `sudo k3s-uninstall.sh` (control plane) or `sudo k3s-agent-uninstall.sh` (device).
+
+</details>
 
 ## Development
 
